@@ -1,12 +1,12 @@
 ---
 title:          "AgenticECO: An Agentic Framework for ECO on 3D Integrated Circuits"
-date:           2026-08-04
+date:           2026-12-01
 selected:       false
-pub:            "arxiv"
+pub:            "AAAI"
 # pub_pre:        "Submitted to "
 # pub_post:       'Under review.'
-pub_date:       "2026"
-pub_last:       '<span class="badge badge-pill badge-publication badge-warning">Preprint</span>'
+pub_date:       "2027"
+pub_last:       '<span class="badge badge-pill badge-publication badge-success">CCF-A Conference</span>'
 
 # abstract: >-
 #   A combined navigation system for efficient collaboration between BDS and INS built through RISC-V-based architecture.
