@@ -1,8 +1,8 @@
 ---
 title:          "AgenticECO: An Agentic Framework for ECO on 3D Integrated Circuits"
-date:           2026-12-01
+date:           2027-02-16
 selected:       false
-pub:            "AAAI"
+pub:            "AAAI Conference on Artificial Intelligence (<strong>AAAI</strong>)"
 # pub_pre:        "Submitted to "
 # pub_post:       'Under review.'
 pub_date:       "2027"
