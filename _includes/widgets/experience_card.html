@@ -1,25 +1,25 @@
 <div class="row mt-3">
     <div class="col">
-        <div class="card border-0 shadow-sm bg-white">
-            <div class="card-body p-4">
+        <div class="card border-0 shadow-sm bg-white experience-card">
+            <div class="card-body p-4 experience-card-body">
                 <div class="row" data-masonry='{"percentPosition": true }'>
                     {% if site.data.profile.education %}
-                    <div class="col-md-6">
-                        <div class="mx-2 my-1">
-                            <h6>Education</h6>
-                            <ul class="list-unstyled mb-1">
+                    <div class="col-md-6 exp-section-col">
+                        <div class="mx-2 my-1 exp-section">
+                            <h6 class="exp-heading">Education</h6>
+                            <ul class="list-unstyled mb-1 exp-media-list">
                                 {% for item in site.data.profile.education %}
-                                <li class="media mb-1">
-                                    <img src="{{ item.logo | relative_url }}" alt="{{ item.name }}" style="width: 24px;" class="mr-1 mt-1">
+                                <li class="media mb-1 exp-media-item">
+                                    <img src="{{ item.logo | relative_url }}" alt="{{ item.name }}" style="width: 24px;" class="mr-1 mt-1 exp-logo">
                                     <div class="media-body">
                                         <div class="d-flex align-items-center">
-                                            <div>{{ item.name }}</div>
+                                            <div class="exp-org-name">{{ item.name }}</div>
                                             <!-- <div class="ml-auto no-break"><small><em>{{ item.date }}</em></small></div> -->
                                         </div>
                                         <div class="small">{{ item.dept }}</div>
-                                        <div class="small d-flex">
-                                            <div>{{ item.position }}</div>
-                                            <div class="mt-auto ml-auto no-break"><em>{{ item.date }}</em></div>
+                                        <div class="small d-flex exp-meta-row">
+                                            <div class="exp-position">{{ item.position }}</div>
+                                            <div class="mt-auto ml-auto no-break exp-date"><em>{{ item.date }}</em></div>
                                         </div>
                                     </div>
                                 </li>
@@ -30,19 +30,19 @@
                     {% endif %}
 
                     {% if site.data.profile.experience %}
-                    <div class="col-md-6">
-                        <div class="mx-2 my-1">
-                            <h6>Experience</h6>
-                            <ul class="list-unstyled mb-1">
+                    <div class="col-md-6 exp-section-col">
+                        <div class="mx-2 my-1 exp-section">
+                            <h6 class="exp-heading">Experience</h6>
+                            <ul class="list-unstyled mb-1 exp-media-list">
                                 {% for item in site.data.profile.experience %}
-                                <li class="media mb-1">
-                                    <img src="{{ item.logo | relative_url }}" alt="{{ item.name }}" style="width: 24px;" class="mr-1 mt-1">
+                                <li class="media mb-1 exp-media-item">
+                                    <img src="{{ item.logo | relative_url }}" alt="{{ item.name }}" style="width: 24px;" class="mr-1 mt-1 exp-logo">
                                     <div class="media-body">
-                                        <div>{{ item.name }}</div>
+                                        <div class="exp-org-name">{{ item.name }}</div>
                                         <div class="small">{{ item.dept }}</div>
-                                        <div class="small d-flex">
-                                            <div>{{ item.position }}</div>
-                                            <div class="mt-auto ml-auto no-break"><em>{{ item.date }}</em></div>
+                                        <div class="small d-flex exp-meta-row">
+                                            <div class="exp-position">{{ item.position }}</div>
+                                            <div class="mt-auto ml-auto no-break exp-date"><em>{{ item.date }}</em></div>
                                         </div>
                                     </div>
                                 </li>
@@ -53,15 +53,15 @@
                     {% endif %}
 
                     {% if site.data.profile.awards %}
-                    <div class="col-md-6">
-                        <div class="mx-2 my-1">
-                            <h6>Honors & Awards</h6>
-                            <ul class="list small pl-3 mb-1">
+                    <div class="col-md-6 exp-section-col">
+                        <div class="mx-2 my-1 exp-section">
+                            <h6 class="exp-heading">Honors & Awards</h6>
+                            <ul class="list small pl-3 mb-1 exp-bullet-list">
                                 {% for item in site.data.profile.awards %}
                                 <li>
-                                    <div class="d-flex">
-                                        <div>{{ item.name }}</div>
-                                        <div class="ml-auto mt-auto no-break"><em>{{ item.date }}</em></div>
+                                    <div class="d-flex exp-bullet-row">
+                                        <div class="exp-bullet-title">{{ item.name }}</div>
+                                        <div class="ml-auto mt-auto no-break exp-bullet-date"><em>{{ item.date }}</em></div>
                                     </div>
                                 </li>
                                 {% endfor %}
@@ -71,38 +71,38 @@
                     {% endif %}
 
                     {% if site.data.profile.conference_review %}
-                        <div class="col-md-6">
-                            <div class="mx-2 my-1">
-                                <h6>Academic Services</h6>
-                                <h6 style="font-size: 0.875rem;">Talks</h6>
-                                <ul class="list small pl-3 mb-1">
+                        <div class="col-md-6 exp-section-col">
+                            <div class="mx-2 my-1 exp-section">
+                                <h6 class="exp-heading">Academic Services</h6>
+                                <h6 style="font-size: 0.875rem;" class="exp-sub-heading">Talks</h6>
+                                <ul class="list small pl-3 mb-1 exp-bullet-list">
                                     {% for item in site.data.profile.talks %}
                                     <li>
-                                        <div class="d-flex">
-                                            <div>{{ item.name }}</div>
-                                            <div class="ml-auto mt-auto no-break"><em>{{ item.date }}</em></div>
+                                        <div class="d-flex exp-bullet-row">
+                                            <div class="exp-bullet-title">{{ item.name }}</div>
+                                            <div class="ml-auto mt-auto no-break exp-bullet-date"><em>{{ item.date }}</em></div>
                                         </div>
                                     </li>
                                     {% endfor %}
                                 </ul>
-                                <h6 style="font-size: 0.875rem;">Conference Review</h6>
-                                <ul class="list small pl-3 mb-1">
+                                <h6 style="font-size: 0.875rem;" class="exp-sub-heading">Conference Review</h6>
+                                <ul class="list small pl-3 mb-1 exp-bullet-list">
                                     {% for item in site.data.profile.conference_review %}
                                     <li>
-                                        <div class="d-flex">
-                                            <div>{{ item.name }}</div>
-                                            <div class="ml-auto mt-auto no-break"><em>{{ item.date }}</em></div>
+                                        <div class="d-flex exp-bullet-row">
+                                            <div class="exp-bullet-title">{{ item.name }}</div>
+                                            <div class="ml-auto mt-auto no-break exp-bullet-date"><em>{{ item.date }}</em></div>
                                         </div>
                                     </li>
                                     {% endfor %}
                                 </ul>
-                                <h6 style="font-size: 0.875rem;">Journal Review</h6>
-                                <ul class="list small pl-3 mb-1">
+                                <h6 style="font-size: 0.875rem;" class="exp-sub-heading">Journal Review</h6>
+                                <ul class="list small pl-3 mb-1 exp-bullet-list">
                                     {% for item in site.data.profile.journal_review %}
                                     <li>
-                                        <div class="d-flex">
-                                            <div>{{ item.name }}</div>
-                                            <div class="ml-auto mt-auto no-break"><em>{{ item.date }}</em></div>
+                                        <div class="d-flex exp-bullet-row">
+                                            <div class="exp-bullet-title">{{ item.name }}</div>
+                                            <div class="ml-auto mt-auto no-break exp-bullet-date"><em>{{ item.date }}</em></div>
                                         </div>
                                     </li>
                                     {% endfor %}

@@ -78,3 +78,501 @@ img.lazy {
     font-style: italic;
     margin-top: 0.5rem;
 }
+
+/* ==========================================================================
+   Mobile-Only Optimizations (< 768px) — Desktop (>= 768px) remains unchanged
+   ========================================================================== */
+@media (max-width: 767.98px) {
+    body {
+        padding-top: 4.4rem;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    /* Navbar refinement on mobile */
+    .navbar {
+        background-color: rgba(255, 255, 255, 0.96) !important;
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+    }
+
+    .navbar-toggler {
+        border-radius: 8px;
+        border-color: rgba(0, 0, 0, 0.1);
+        font-size: 0.92rem !important;
+        padding: 0.38rem 0.7rem !important;
+    }
+
+    .navbar-collapse .navbar-nav {
+        padding-top: 0.35rem;
+        padding-bottom: 0.25rem;
+    }
+
+    .navbar-collapse .nav-link {
+        padding: 0.5rem 0.25rem;
+    }
+
+    /* Unified modern card surface on mobile */
+    .profile-card,
+    .experience-card,
+    .news-card,
+    .pub-card,
+    .pub-year-card {
+        border-radius: 14px !important;
+        box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06) !important;
+        overflow: hidden;
+    }
+
+    /* Profile Card */
+    .profile-card-body {
+        padding: 1.5rem 1.2rem !important;
+    }
+
+    .profile-mobile-portrait-wrap {
+        margin-bottom: 0.9rem !important;
+    }
+
+    .profile-mobile-portrait {
+        width: 156px;
+        max-width: 48%;
+        height: auto;
+        border-radius: 14px;
+        border: 3px solid #ffffff;
+        box-shadow: 0 6px 20px rgba(15, 23, 42, 0.12);
+    }
+
+    .profile-header {
+        text-align: center;
+        margin-bottom: 1rem;
+    }
+
+    .profile-name {
+        font-size: 1.8rem;
+        font-weight: 700 !important;
+        letter-spacing: -0.01em;
+        margin-bottom: 0.35rem;
+        color: #1a202c;
+    }
+
+    .text-profile-position {
+        font-size: 0.94rem;
+        color: #374151;
+        margin-bottom: 0;
+    }
+
+    .text-profile-bio {
+        font-size: 0.94rem;
+        line-height: 1.68;
+        color: #2d3748;
+    }
+
+    .text-profile-bio p {
+        margin-bottom: 0.85rem;
+    }
+
+    .text-profile-bio p:last-child {
+        margin-bottom: 0.25rem;
+    }
+
+    .profile-divider {
+        margin: 1.15rem 0;
+        border-top-color: #edf1f5;
+    }
+
+    .text-profile-address {
+        font-size: 0.87rem;
+        color: #4a5568;
+        margin-bottom: 0.75rem;
+        line-height: 1.45;
+    }
+
+    .profile-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .profile-links a {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 0.38rem 0.76rem !important;
+        background-color: #f3f6fa;
+        border: 1px solid #e2e8f0;
+        border-radius: 999px;
+        font-size: 0.83rem;
+        font-weight: 500;
+        color: #1e40af;
+        text-decoration: none;
+        max-width: 100%;
+    }
+
+    .profile-links a:hover,
+    .profile-links a:active {
+        background-color: #e6eef8;
+        color: #1e3a8a;
+        text-decoration: none;
+    }
+
+    .profile-links a .email-text {
+        font-size: 0.8rem;
+        overflow-wrap: anywhere;
+    }
+
+    /* WeChat QR Modal on mobile */
+    #modal-wechat .modal-dialog {
+        max-width: 310px;
+        margin: 2rem auto;
+    }
+
+    #modal-wechat .modal-content {
+        border-radius: 14px;
+        overflow: hidden;
+        border: none;
+    }
+
+    #modal-wechat .modal-body.p-1 {
+        padding: 0.85rem 1rem !important;
+        font-size: 0.86rem;
+        line-height: 1.5;
+    }
+
+    #modal-wechat .modal-body.p-1 p:last-child {
+        margin-bottom: 0;
+    }
+
+    /* Experience / Education / Honors / Services Card */
+    .experience-card-body {
+        padding: 1.3rem 1.15rem !important;
+    }
+
+    .exp-section {
+        margin-left: 0.1rem !important;
+        margin-right: 0.1rem !important;
+    }
+
+    .exp-section-col + .exp-section-col .exp-section {
+        margin-top: 1.05rem !important;
+        padding-top: 1.15rem;
+        border-top: 1px solid #edf1f5;
+    }
+
+    .exp-heading {
+        font-size: 1.04rem;
+        font-weight: 700;
+        color: #1a202c;
+        margin-bottom: 0.85rem;
+        padding-left: 0.58rem;
+        border-left: 3px solid #2563eb;
+        line-height: 1.25;
+    }
+
+    .exp-media-item {
+        margin-bottom: 0.95rem !important;
+    }
+
+    .exp-media-item:last-child {
+        margin-bottom: 0.15rem !important;
+    }
+
+    .exp-logo {
+        width: 28px !important;
+        margin-right: 0.7rem !important;
+        margin-top: 0.15rem !important;
+        flex-shrink: 0;
+    }
+
+    .exp-org-name {
+        font-weight: 600;
+        font-size: 0.94rem;
+        color: #1f2937;
+        line-height: 1.38;
+        margin-bottom: 0.15rem;
+    }
+
+    .exp-meta-row {
+        flex-direction: column !important;
+        line-height: 1.52;
+    }
+
+    .exp-position {
+        font-size: 0.86rem;
+        color: #4b5563;
+    }
+
+    .exp-date {
+        margin-left: 0 !important;
+        margin-top: 0.2rem !important;
+        font-size: 0.79rem;
+        color: #6b7280;
+    }
+
+    .exp-sub-heading {
+        font-size: 0.89rem !important;
+        font-weight: 700;
+        color: #374151;
+        margin-top: 0.9rem;
+        margin-bottom: 0.45rem;
+    }
+
+    .exp-heading + .exp-sub-heading {
+        margin-top: 0.25rem;
+    }
+
+    .exp-bullet-list {
+        padding-left: 1.1rem !important;
+        margin-bottom: 0.2rem !important;
+    }
+
+    .exp-bullet-list li {
+        margin-bottom: 0.55rem;
+        line-height: 1.48;
+    }
+
+    .exp-bullet-list li:last-child {
+        margin-bottom: 0;
+    }
+
+    .exp-bullet-row {
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.75rem;
+    }
+
+    .exp-bullet-title {
+        font-size: 0.86rem;
+        color: #374151;
+        flex: 1 1 auto;
+    }
+
+    .exp-bullet-date {
+        margin-top: 0 !important;
+        font-size: 0.79rem;
+        color: #6b7280;
+        flex-shrink: 0;
+    }
+
+    /* News Card */
+    .news-header {
+        flex-wrap: wrap;
+        gap: 0.55rem;
+        padding: 0.95rem 1.1rem !important;
+    }
+
+    .news-header h6 {
+        font-size: 1.02rem;
+    }
+
+    #news-filter {
+        gap: 6px;
+    }
+
+    #news-filter button {
+        margin-right: 0 !important;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        padding: 0.22rem 0.62rem;
+    }
+
+    #news-container {
+        padding: 0.2rem 1.1rem 0.65rem !important;
+    }
+
+    .news-year-row {
+        flex-direction: column;
+        padding-top: 0.6rem !important;
+        padding-bottom: 0.5rem !important;
+    }
+
+    .news-year-label {
+        display: inline-block;
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: #2563eb !important;
+        background-color: #eff6ff;
+        padding: 0.14rem 0.58rem;
+        border-radius: 999px;
+        margin: 0.1rem 0 0.35rem 0 !important;
+        align-self: flex-start;
+    }
+
+    .news-item {
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+        padding: 0.36rem 0;
+        align-items: baseline;
+        gap: 0.75rem;
+    }
+
+    .news-item + .news-item {
+        border-top: 1px dashed #eef2f6;
+    }
+
+    .news-item-title {
+        font-size: 0.9rem;
+        line-height: 1.5;
+        color: #334155;
+    }
+
+    .news-item-date {
+        margin-top: 0 !important;
+        font-size: 0.8rem;
+        flex-shrink: 0;
+    }
+
+    /* Publications Card & Items */
+    .pub-card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+        padding: 0.95rem 1.1rem !important;
+        font-size: 1.02rem;
+    }
+
+    .pub-card-viewall {
+        font-size: 0.85rem;
+        font-weight: 500;
+    }
+
+    .pub-card-footer {
+        padding: 0.85rem 1.1rem !important;
+    }
+
+    .pub-mobile-item {
+        padding: 1.05rem 1.1rem;
+    }
+
+    .pub-mobile-cover-wrap {
+        background-color: #f8fafc;
+        border: 1px solid #eef2f6;
+        border-radius: 10px;
+        padding: 0.55rem;
+        margin-bottom: 0.8rem;
+        text-align: center;
+    }
+
+    .pub-mobile-cover {
+        display: block;
+        margin: 0 auto;
+        max-width: 100%;
+        width: auto;
+        max-height: 175px;
+        object-fit: contain;
+        border-radius: 6px;
+    }
+
+    img.lazy.pub-mobile-cover:not([data-src]) {
+        background-image: none;
+        min-height: 0;
+    }
+
+    .pub-mobile-title {
+        font-size: 0.98rem;
+        font-weight: 600;
+        line-height: 1.42;
+        color: #1e293b;
+        margin-top: 0;
+        margin-bottom: 0.38rem;
+    }
+
+    .pub-mobile-authors {
+        font-size: 0.84rem;
+        line-height: 1.5;
+        color: #475569;
+        margin-bottom: 0.28rem;
+    }
+
+    .pub-mobile-venue {
+        font-size: 0.84rem;
+        line-height: 1.55;
+        color: #334155;
+        margin-bottom: 0.2rem;
+    }
+
+    .pub-mobile-venue .badge-publication {
+        font-size: 0.72rem;
+        font-weight: 600;
+        padding: 0.25em 0.6em;
+        vertical-align: baseline;
+    }
+
+    .pub-mobile-location {
+        font-size: 0.8rem;
+        color: #64748b;
+        margin-bottom: 0.2rem;
+    }
+
+    .pub-mobile-abstract {
+        font-size: 0.82rem;
+        line-height: 1.5;
+        margin-top: 0.3rem;
+        margin-bottom: 0.3rem;
+    }
+
+    .pub-mobile-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        margin-top: 0.55rem;
+    }
+
+    .pub-mobile-link {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.22rem 0.68rem;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: #1d4ed8;
+        background-color: #eff6ff;
+        border: 1px solid #bfdbfe;
+        border-radius: 999px;
+        text-decoration: none;
+    }
+
+    .pub-mobile-link:hover,
+    .pub-mobile-link:active {
+        background-color: #dbeafe;
+        color: #1e40af;
+        text-decoration: none;
+    }
+
+    /* Publications page mobile year bar & headings */
+    .pub-mobile-year-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        padding-top: 0.35rem;
+    }
+
+    .pub-mobile-year-pill {
+        display: inline-block;
+        padding: 0.28rem 0.75rem;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: #1e40af;
+        background-color: #ffffff;
+        border: 1px solid #dbe4f0;
+        border-radius: 999px;
+        box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+        text-decoration: none;
+    }
+
+    .pub-mobile-year-pill:hover,
+    .pub-mobile-year-pill:active {
+        background-color: #eff6ff;
+        text-decoration: none;
+    }
+
+    .pub-year-heading {
+        font-size: 1.45rem;
+        padding-top: 1.15rem !important;
+        margin-bottom: 0.55rem;
+        padding-left: 0.2rem;
+    }
+}

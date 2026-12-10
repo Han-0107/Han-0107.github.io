@@ -2,9 +2,9 @@
 {% assign news_by_year = all_news | group_by_exp: "item", "item.date | date: '%Y'" -%}
 {% assign recent_news_limit = include.limit | default: 5 %} <!-- Set your news limit here -->
 
-<div class="my-3 bg-white shadow-sm rounded-sm">
+<div class="my-3 bg-white shadow-sm rounded-sm news-card">
     <!-- Flex container for heading and year buttons -->
-    <div class="d-flex justify-content-between align-items-center p-3 mb-0 border-bottom border-gray">
+    <div class="d-flex justify-content-between align-items-center p-3 mb-0 border-bottom border-gray news-header">
         <h6 class="mb-0"><i class="fas fa-rss"></i> News </h6>
         
         <!-- Year Selection Buttons -->
@@ -29,14 +29,14 @@
     <div id="news-container" class="px-3 pb-1">
         {% for year in news_by_year %}
         <div class="news-year" data-year="{{ year.name }}">
-            <div class="media py-1 {% if not_first -%}border-top border-gray{% endif %}">
+            <div class="media py-1 {% if not_first -%}border-top border-gray{% endif %} news-year-row">
                 {% assign not_first = true %}
-                <div class="mr-3 text-muted my-1">{{ year.name }}</div>
+                <div class="mr-3 text-muted my-1 news-year-label">{{ year.name }}</div>
                 <div class="media-body">
                     {% for item in year.items %}
                     <div class="my-1 d-flex news-item">
-                        <div>{{ item.title }}</div>
-                        <div class="ml-auto mt-auto text-muted no-break"><i>{{ item.date | date: "%b" }}</i></div>
+                        <div class="news-item-title">{{ item.title }}</div>
+                        <div class="ml-auto mt-auto text-muted no-break news-item-date"><i>{{ item.date | date: "%b" }}</i></div>
                     </div>
                     {% endfor %}
                 </div>

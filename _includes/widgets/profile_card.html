@@ -1,22 +1,37 @@
 <div class="row">
     <div class="col">
-        <div class="card border-0 shadow-sm bg-white">
-            <div class="card-body p-5">
+        <div class="card border-0 shadow-sm bg-white profile-card">
+            <div class="card-body p-5 profile-card-body">
                 <div class="row">
                     <div class="col">
-                        <p class="h1 font-weight-normal">{{ site.data.profile.primary_name }} <small>{{
-                                site.data.profile.secondary_name }}</small></p>
-                        <p class="text-profile-position">
-                            {% for position in site.data.profile.positions %}
-                            {% if position.logo -%}
-                            <img src="{{ position.logo | relative_url }}" alt="Logo" class="inline-badge" />
-                            {%- endif %}
-                            {{ position.name }}<br />
-                            {% endfor %}
-                        </p>
-                        <p class="text-profile-bio">
+                        {% if site.data.profile.portrait_url %}
+                        <div class="d-md-none text-center mb-3 profile-mobile-portrait-wrap">
+                            <img src="{{ site.data.profile.portrait_url | relative_url }}"
+                                alt="{{ site.data.profile.primary_name }}"
+                                class="profile-mobile-portrait">
+                            {% if site.data.profile.portrait_caption %}
+                            <div class="figure-caption text-center mt-1">
+                                {{ site.data.profile.portrait_caption | markdownify }}
+                            </div>
+                            {% endif %}
+                        </div>
+                        {% endif %}
+
+                        <div class="profile-header">
+                            <p class="h1 font-weight-normal profile-name">{{ site.data.profile.primary_name }} <small>{{
+                                    site.data.profile.secondary_name }}</small></p>
+                            <p class="text-profile-position">
+                                {% for position in site.data.profile.positions %}
+                                {% if position.logo -%}
+                                <img src="{{ position.logo | relative_url }}" alt="Logo" class="inline-badge" />
+                                {%- endif %}
+                                {{ position.name }}<br />
+                                {% endfor %}
+                            </p>
+                        </div>
+                        <div class="text-profile-bio">
                             {{ site.data.profile.short_bio }}
-                        </p>
+                        </div>
                         {% if site.data.profile.motto %}
                         <p class="text-profile-motto">
                             {{ site.data.profile.motto }}
@@ -41,57 +56,59 @@
                     {% endif %}
 
                 </div>
-                <hr />
+                <hr class="profile-divider" />
                 <div class="row">
                     <div class="col">
                         <p class="text-profile-address">
                             <i class="fas fa-map-marker-alt"></i> {{ site.data.profile.address }} <br />
                         </p>
 
-                        <a class="pr-3 no-break" href="mailto:{{ site.data.profile.email | encode_email }}">
-                            <i class="fas fa-envelope"></i> <span class="email-text">{{ site.data.profile.email
-                                }}</span>
-                        </a>
+                        <div class="profile-links">
+                            <a class="pr-3 no-break" href="mailto:{{ site.data.profile.email | encode_email }}">
+                                <i class="fas fa-envelope"></i> <span class="email-text">{{ site.data.profile.email
+                                    }}</span>
+                            </a>
 
-                        {% if site.data.profile.gscholar %}
-                        <a class="pr-3 no-break" target="_blank"
-                            href="https://scholar.google.com/citations?user={{ site.data.profile.gscholar }}&hl=en">
-                            <i class="fab fa-google-scholar"></i> Google Scholar
-                        </a>
-                        {% endif %}
+                            {% if site.data.profile.gscholar %}
+                            <a class="pr-3 no-break" target="_blank"
+                                href="https://scholar.google.com/citations?user={{ site.data.profile.gscholar }}&hl=en">
+                                <i class="fab fa-google-scholar"></i> Google Scholar
+                            </a>
+                            {% endif %}
 
-                        {% if site.data.profile.github %}
-                        <a class="pr-3 no-break" target="_blank"
-                            href="https://github.com/{{ site.data.profile.github }}">
-                            <i class="fab fa-github"></i> GitHub
-                        </a>
-                        {% endif %}
+                            {% if site.data.profile.github %}
+                            <a class="pr-3 no-break" target="_blank"
+                                href="https://github.com/{{ site.data.profile.github }}">
+                                <i class="fab fa-github"></i> GitHub
+                            </a>
+                            {% endif %}
 
-                        {% if site.data.profile.wechat_qrcode %}
-                        <a class="pr-3 no-break" data-toggle="modal" data-target="#modal-wechat">
-                            <i class="fab fa-weixin"></i> WeChat
-                        </a>
-                        {% endif %}
+                            {% if site.data.profile.linkedin %}
+                            <a class="pr-3 no-break" target="_blank"
+                                href="https://www.linkedin.com/in/{{ site.data.profile.linkedin }}/">
+                                <i class="fab fa-linkedin"></i> LinkedIn
+                            </a>
+                            {% endif %}
 
-                        {% if site.data.profile.twitter %}
-                        <a class="pr-3 no-break" target="_blank"
-                            href="https://twitter.com/{{ site.data.profile.twitter }}">
-                            <i class="fab fa-twitter"></i> Twitter
-                        </a>
-                        {% endif %}
+                            {% if site.data.profile.wechat_qrcode %}
+                            <a class="pr-3 no-break" href="javascript:void(0)" data-toggle="modal" data-target="#modal-wechat">
+                                <i class="fab fa-weixin"></i> WeChat
+                            </a>
+                            {% endif %}
 
-                        {% if site.data.profile.linkedin %}
-                        <a class="pr-3 no-break" target="_blank"
-                            href="https://www.linkedin.com/in/{{ site.data.profile.linkedin }}">
-                            <i class="fab fa-linkedin"></i> LinkedIn
-                        </a>
-                        {% endif %}
+                            {% if site.data.profile.twitter %}
+                            <a class="pr-3 no-break" target="_blank"
+                                href="https://twitter.com/{{ site.data.profile.twitter }}">
+                                <i class="fab fa-twitter"></i> Twitter
+                            </a>
+                            {% endif %}
 
-                        {% if site.data.profile.orcid %}
-                        <a class="pr-3 no-break" target="_blank" href="https://orcid.org/{{ site.data.profile.orcid }}">
-                            <i class="fab fa-orcid"></i> ORCID
-                        </a>
-                        {% endif %}
+                            {% if site.data.profile.orcid %}
+                            <a class="pr-3 no-break" target="_blank" href="https://orcid.org/{{ site.data.profile.orcid }}">
+                                <i class="fab fa-orcid"></i> ORCID
+                            </a>
+                            {% endif %}
+                        </div>
                     </div>
                 </div>
             </div>
