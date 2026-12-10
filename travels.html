@@ -8,63 +8,636 @@ navbar_title: Footprints
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
 
 <style>
-    #travel-map {
-        height: 600px;
-        border-radius: 12px;
-        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.13);
+    /* ==========================================================================
+       Footprints Page — Map Card, Custom Pins, Popups & Interactive Directory
+       ========================================================================== */
+    .fp-card {
+        background: #ffffff;
+        border-radius: 14px;
+        box-shadow: 0 2px 16px rgba(15, 23, 42, 0.06);
+        overflow: hidden;
     }
 
-    @media (max-width: 767.98px) {
-        #travel-map {
-            height: 430px;
+    .fp-header {
+        padding: 1.35rem 1.5rem 1rem;
+        border-bottom: 1px solid #eef2f6;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.85rem;
+    }
+
+    .fp-title-group h2 {
+        font-size: 1.55rem;
+        font-weight: 700;
+        color: #1e293b;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+    }
+
+    .fp-subtitle {
+        color: #64748b;
+        font-size: 0.9rem;
+        margin: 0.25rem 0 0;
+    }
+
+    .fp-stats {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.55rem;
+    }
+
+    .fp-stat-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.35rem 0.8rem;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 999px;
+        font-size: 0.83rem;
+        font-weight: 600;
+        color: #334155;
+    }
+
+    .fp-stat-pill i {
+        color: #2563eb;
+        font-size: 0.8rem;
+    }
+
+    .fp-flags {
+        letter-spacing: 0.12em;
+        font-size: 0.95rem;
+    }
+
+    /* Toolbar: Region Jump + Basemap Theme Switcher */
+    .fp-toolbar {
+        padding: 0.75rem 1.5rem;
+        background: #fafbfd;
+        border-bottom: 1px solid #eef2f6;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.65rem;
+    }
+
+    .fp-region-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.4rem;
+    }
+
+    .fp-region-btn {
+        border: 1px solid #e2e8f0;
+        background: #ffffff;
+        color: #475569;
+        font-size: 0.81rem;
+        font-weight: 600;
+        padding: 0.3rem 0.78rem;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: all 0.18s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+    }
+
+    .fp-region-btn:hover {
+        border-color: #bfdbfe;
+        background: #eff6ff;
+        color: #1d4ed8;
+    }
+
+    .fp-region-btn.active {
+        background: #2563eb;
+        border-color: #2563eb;
+        color: #ffffff;
+        box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+    }
+
+    .fp-region-count {
+        font-size: 0.72rem;
+        padding: 0.04rem 0.42rem;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.06);
+        color: inherit;
+    }
+
+    .fp-region-btn.active .fp-region-count {
+        background: rgba(255, 255, 255, 0.24);
+    }
+
+    .fp-style-switch {
+        display: inline-flex;
+        background: #eef2f6;
+        padding: 3px;
+        border-radius: 999px;
+        gap: 2px;
+    }
+
+    .fp-style-btn {
+        border: none;
+        background: transparent;
+        color: #64748b;
+        font-size: 0.78rem;
+        font-weight: 600;
+        padding: 0.24rem 0.68rem;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: all 0.16s ease;
+    }
+
+    .fp-style-btn:hover {
+        color: #1e293b;
+    }
+
+    .fp-style-btn.active {
+        background: #ffffff;
+        color: #1e293b;
+        box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+    }
+
+    /* Map Canvas */
+    .fp-map-wrap {
+        position: relative;
+    }
+
+    #travel-map {
+        height: 540px;
+        width: 100%;
+        background: #cde6f7;
+        transition: background-color 0.25s ease;
+        z-index: 1;
+    }
+
+    #travel-map.theme-minimal {
+        background: #d0cfd4;
+    }
+
+    #travel-map.theme-night {
+        background: #1f2227;
+    }
+
+    /* Custom Leaflet Zoom & Reset Controls */
+    .leaflet-bar {
+        border: none !important;
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12) !important;
+        border-radius: 10px !important;
+        overflow: hidden;
+    }
+
+    .leaflet-bar a {
+        background-color: rgba(255, 255, 255, 0.94) !important;
+        color: #334155 !important;
+        border-bottom: 1px solid #eef2f6 !important;
+        width: 34px !important;
+        height: 34px !important;
+        line-height: 34px !important;
+        font-size: 15px !important;
+        transition: background-color 0.15s ease;
+    }
+
+    .leaflet-bar a:last-child {
+        border-bottom: none !important;
+    }
+
+    .leaflet-bar a:hover {
+        background-color: #eff6ff !important;
+        color: #2563eb !important;
+    }
+
+    .leaflet-control-attribution {
+        background: rgba(255, 255, 255, 0.78) !important;
+        backdrop-filter: blur(4px);
+        font-size: 10.5px !important;
+        color: #64748b !important;
+        border-top-left-radius: 8px;
+        padding: 2px 7px !important;
+    }
+
+    #travel-map.theme-night .leaflet-control-attribution {
+        background: rgba(15, 23, 42, 0.72) !important;
+        color: #94a3b8 !important;
+    }
+
+    #travel-map.theme-night .leaflet-control-attribution a {
+        color: #7dd3fc !important;
+    }
+
+    /* Custom Vector Jewel Markers */
+    .fp-pin-wrapper {
+        background: none;
+        border: none;
+    }
+
+    .fp-pin {
+        position: relative;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+        border: 2.5px solid #ffffff;
+        box-shadow: 0 0 0 3.5px rgba(37, 99, 235, 0.22), 0 3px 8px rgba(15, 23, 42, 0.3);
+        cursor: pointer;
+        transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease;
+    }
+
+    .fp-pin:hover,
+    .fp-pin.is-active {
+        transform: scale(1.32);
+        background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+        box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.3), 0 4px 12px rgba(15, 23, 42, 0.38);
+    }
+
+    /* Current residence / "Present" subtle pulse ring */
+    .fp-pin.is-current {
+        background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        box-shadow: 0 0 0 3.5px rgba(245, 158, 11, 0.25), 0 3px 8px rgba(15, 23, 42, 0.3);
+    }
+
+    .fp-pin.is-current::after {
+        content: "";
+        position: absolute;
+        inset: -7px;
+        border-radius: 50%;
+        border: 2px solid rgba(245, 158, 11, 0.55);
+        animation: fp-pulse 2.4s ease-out infinite;
+        pointer-events: none;
+    }
+
+    @keyframes fp-pulse {
+        0% {
+            transform: scale(0.65);
+            opacity: 0.9;
+        }
+        100% {
+            transform: scale(1.55);
+            opacity: 0;
         }
     }
 
-    .city-label {
-        background: none;
-        border: none;
-        box-shadow: none;
+    /* Night theme marker glow */
+    #travel-map.theme-night .fp-pin {
+        background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+        border-color: #f8fafc;
+        box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.26), 0 0 14px rgba(56, 189, 248, 0.65);
     }
 
-    .city-label-inner {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        cursor: pointer;
+    #travel-map.theme-night .fp-pin.is-current {
+        background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+        box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.28), 0 0 16px rgba(251, 191, 36, 0.75);
     }
 
-    .city-label-inner .pin-emoji {
-        font-size: 1.1rem;
-        line-height: 1;
-        filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.4));
-        transition: font-size 0.15s;
-    }
-
-    .city-label-inner .pin-name {
+    /* Zoomed-in pin & floating city pill label */
+    .fp-pin-label {
         display: none;
-    }
-
-    /* Grow pin when zoomed in */
-    .zoom-in .pin-emoji {
-        font-size: 1.5rem;
-    }
-
-    .popup-name {
+        position: absolute;
+        left: 19px;
+        top: 50%;
+        transform: translateY(-50%);
+        white-space: nowrap;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(6px);
+        color: #1e293b;
+        font-family: "Lato", sans-serif;
+        font-size: 0.74rem;
         font-weight: 700;
-        font-size: 1.05rem;
-        margin-bottom: 2px;
+        padding: 2px 7px;
+        border-radius: 999px;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15);
+        border: 1px solid rgba(226, 232, 240, 0.9);
+        pointer-events: none;
     }
 
-    .popup-date {
+    #travel-map.theme-night .fp-pin-label {
+        background: rgba(15, 23, 42, 0.86);
+        color: #f1f5f9;
+        border-color: rgba(148, 163, 184, 0.25);
+    }
+
+    #travel-map.zoom-mid .fp-pin {
+        width: 16px;
+        height: 16px;
+    }
+
+    #travel-map.zoom-close .fp-pin {
+        width: 17px;
+        height: 17px;
+    }
+
+    #travel-map.zoom-close .fp-pin-label {
+        display: inline-block;
+    }
+
+    /* Legend inside bottom-left of map */
+    .fp-legend {
+        position: absolute;
+        left: 12px;
+        bottom: 12px;
+        z-index: 500;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.35rem 0.75rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.88);
+        backdrop-filter: blur(8px);
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.1);
+        font-size: 0.74rem;
+        font-weight: 600;
+        color: #475569;
+        pointer-events: none;
+    }
+
+    .fp-legend-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+    }
+
+    .fp-legend-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        display: inline-block;
+    }
+
+    .fp-legend-dot.visited {
+        background: #2563eb;
+        box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.22);
+    }
+
+    .fp-legend-dot.current {
+        background: #f59e0b;
+        box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.28);
+    }
+
+    /* Hover Tooltip */
+    .leaflet-tooltip.fp-tooltip {
+        background: rgba(15, 23, 42, 0.88);
+        color: #ffffff;
+        border: none;
+        border-radius: 8px;
+        padding: 4px 9px;
+        font-family: "Lato", sans-serif;
+        font-size: 0.78rem;
+        font-weight: 600;
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+    }
+
+    .leaflet-tooltip.fp-tooltip::before {
+        border-top-color: rgba(15, 23, 42, 0.88);
+    }
+
+    /* Modern Leaflet Popup Styling */
+    .leaflet-popup-content-wrapper {
+        border-radius: 14px !important;
+        box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16) !important;
+        padding: 2px !important;
+        border: 1px solid #eef2f6;
+    }
+
+    .leaflet-popup-content {
+        margin: 12px 14px !important;
+        font-family: "Lato", sans-serif;
+        min-width: 185px;
+    }
+
+    .leaflet-popup-tip {
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1) !important;
+    }
+
+    .leaflet-container a.leaflet-popup-close-button {
+        top: 8px !important;
+        right: 8px !important;
+        width: 22px !important;
+        height: 22px !important;
+        line-height: 20px !important;
+        border-radius: 50%;
+        color: #94a3b8 !important;
+        font-size: 16px !important;
+    }
+
+    .leaflet-container a.leaflet-popup-close-button:hover {
+        background: #f1f5f9;
+        color: #334155 !important;
+    }
+
+    .fp-popup-header {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        margin-bottom: 0.35rem;
+        padding-right: 16px;
+    }
+
+    .fp-popup-flag {
+        font-size: 1.2rem;
+        line-height: 1;
+    }
+
+    .fp-popup-name {
+        font-weight: 700;
+        font-size: 1.02rem;
+        color: #1e293b;
+        line-height: 1.25;
+    }
+
+    .fp-popup-date {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.32rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #2563eb;
+        background: #eff6ff;
+        padding: 0.15rem 0.55rem;
+        border-radius: 999px;
+        margin-bottom: 0.5rem;
+    }
+
+    .fp-popup-comment {
+        font-size: 0.86rem;
+        line-height: 1.48;
+        color: #475569;
+    }
+
+    /* Interactive Footprints Directory Below Map */
+    .fp-directory-header {
+        padding: 1rem 1.5rem 0.85rem;
+        border-bottom: 1px solid #eef2f6;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+    }
+
+    .fp-directory-header h6 {
+        margin: 0;
+        font-size: 0.98rem;
+        font-weight: 700;
+        color: #1e293b;
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+    }
+
+    .fp-directory-hint {
         font-size: 0.8rem;
-        color: #888;
-        margin-bottom: 6px;
+        color: #64748b;
     }
 
-    .popup-comment {
+    .fp-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.75rem;
+        padding: 1.15rem 1.5rem 1.35rem;
+    }
+
+    .fp-place-card {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.68rem;
+        padding: 0.72rem 0.85rem;
+        border-radius: 11px;
+        border: 1px solid #edf1f6;
+        background: #fafbfd;
+        cursor: pointer;
+        transition: all 0.16s ease;
+        text-align: left;
+    }
+
+    .fp-place-card:hover {
+        background: #f0f6ff;
+        border-color: #bfdbfe;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
+    }
+
+    .fp-place-card.active {
+        background: #eff6ff;
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.16);
+    }
+
+    .fp-place-emoji {
+        font-size: 1.35rem;
+        line-height: 1.15;
+        flex-shrink: 0;
+        margin-top: 1px;
+    }
+
+    .fp-place-body {
+        min-width: 0;
+        flex: 1;
+    }
+
+    .fp-place-top {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.4rem;
+        margin-bottom: 0.18rem;
+    }
+
+    .fp-place-name {
+        font-weight: 700;
         font-size: 0.9rem;
-        color: #333;
-        max-width: 220px;
+        color: #1e293b;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .fp-place-date {
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: #64748b;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    .fp-place-comment {
+        font-size: 0.8rem;
+        color: #475569;
+        line-height: 1.42;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    /* Tablet & Mobile Responsiveness */
+    @media (max-width: 991.98px) {
+        .fp-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 767.98px) {
+        .fp-header {
+            padding: 1.1rem 1.1rem 0.85rem;
+        }
+
+        .fp-title-group h2 {
+            font-size: 1.35rem;
+        }
+
+        .fp-subtitle {
+            font-size: 0.84rem;
+        }
+
+        .fp-stat-pill {
+            font-size: 0.78rem;
+            padding: 0.28rem 0.65rem;
+        }
+
+        .fp-toolbar {
+            padding: 0.65rem 1.1rem;
+        }
+
+        .fp-region-btn {
+            font-size: 0.76rem;
+            padding: 0.25rem 0.62rem;
+        }
+
+        .fp-style-btn {
+            font-size: 0.74rem;
+            padding: 0.2rem 0.56rem;
+        }
+
+        #travel-map {
+            height: 400px;
+        }
+
+        .fp-legend {
+            left: 8px;
+            bottom: 8px;
+            padding: 0.26rem 0.6rem;
+            font-size: 0.69rem;
+            gap: 0.55rem;
+        }
+
+        .fp-directory-header {
+            padding: 0.85rem 1.1rem 0.75rem;
+        }
+
+        .fp-grid {
+            grid-template-columns: 1fr;
+            gap: 0.55rem;
+            padding: 0.9rem 1.1rem 1.1rem;
+        }
+
+        .fp-place-card {
+            padding: 0.65rem 0.78rem;
+        }
     }
 </style>
 
@@ -84,73 +657,407 @@ navbar_title: Footprints
 ]
 </script>
 
-<div class="row mt-4 mb-2">
-    <div class="col">
-        <h2 class="mb-0">🌍 Footprints</h2>
-        <p class="text-muted mt-1" style="font-size:0.95rem">
-            {{ site.data.travels.places | size }} places visited &amp; counting…
-        </p>
+<!-- Main Map Card -->
+<div class="fp-card mt-3 mb-3">
+    <div class="fp-header">
+        <div class="fp-title-group">
+            <h2>🌍 Footprints</h2>
+            <p class="fp-subtitle">Places I have lived, studied, researched, and explored around the world</p>
+        </div>
+        <div class="fp-stats">
+            <span class="fp-stat-pill">
+                <i class="fas fa-location-dot"></i>
+                <span>{{ site.data.travels.places | size }} Cities</span>
+            </span>
+            <span class="fp-stat-pill" id="fp-flag-pill" style="display: none;">
+                <span class="fp-flags" id="fp-flags-list"></span>
+                <span id="fp-regions-count"></span>
+            </span>
+        </div>
+    </div>
+
+    <div class="fp-toolbar">
+        <div class="fp-region-tabs" id="fp-region-tabs">
+            <!-- Dynamically populated region filter buttons -->
+        </div>
+        <div class="fp-style-switch" role="group" aria-label="Map theme">
+            <button type="button" class="fp-style-btn active" data-theme="atlas">Atlas</button>
+            <button type="button" class="fp-style-btn" data-theme="minimal">Minimal</button>
+            <button type="button" class="fp-style-btn" data-theme="night">Night</button>
+        </div>
+    </div>
+
+    <div class="fp-map-wrap">
+        <div id="travel-map"></div>
+        <div class="fp-legend">
+            <span class="fp-legend-item"><span class="fp-legend-dot current"></span>Current Base</span>
+            <span class="fp-legend-item"><span class="fp-legend-dot visited"></span>Visited City</span>
+        </div>
     </div>
 </div>
 
-<div class="row mb-5">
-    <div class="col-12">
-        <div id="travel-map"></div>
+<!-- Interactive Visited Cities Directory -->
+<div class="fp-card mb-4">
+    <div class="fp-directory-header">
+        <h6><i class="fas fa-compass text-primary"></i> Visited Places</h6>
+        <span class="fp-directory-hint">Click any city to fly there on the map</span>
+    </div>
+    <div class="fp-grid" id="fp-places-grid">
+        <!-- Populated from #travel-data -->
     </div>
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
-    var places = JSON.parse(document.getElementById('travel-data').textContent);
+(function () {
+    var places = JSON.parse(document.getElementById('travel-data').textContent || '[]');
+    var mapEl = document.getElementById('travel-map');
 
-    var map = L.map('travel-map', { minZoom: 1 });
+    // Classify region automatically by coordinates so new YAML entries work automatically
+    function classifyRegion(lat, lng) {
+        if (lng >= 60 && lat >= -15) {
+            return 'asia';
+        }
+        if (lng >= -25 && lng < 60 && lat >= 30) {
+            return 'europe';
+        }
+        if (lng < -30 && lat >= 10) {
+            return 'americas';
+        }
+        return 'other';
+    }
 
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-        subdomains: 'abc',
-        maxZoom: 19
-    }).addTo(map);
+    var REGION_META = {
+        all:      { label: '🌐 World',         order: 0 },
+        asia:     { label: '🌏 East Asia',     order: 1 },
+        europe:   { label: '🇪🇺 Europe',        order: 2 },
+        americas: { label: '🌎 North America', order: 3 },
+        other:    { label: '🧭 Other',         order: 4 }
+    };
 
+    // Populate unique flags & region counts
+    var uniqueFlags = [];
+    var regionBuckets = { all: [] };
+
+    places.forEach(function (place, idx) {
+        place._idx = idx;
+        place._region = classifyRegion(place.lat, place.lng);
+        place._isCurrent = /present/i.test(place.date || '');
+
+        regionBuckets.all.push(place);
+        if (!regionBuckets[place._region]) {
+            regionBuckets[place._region] = [];
+        }
+        regionBuckets[place._region].push(place);
+
+        if (place.emoji && place.emoji !== '📍' && uniqueFlags.indexOf(place.emoji) === -1) {
+            uniqueFlags.push(place.emoji);
+        }
+    });
+
+    if (uniqueFlags.length > 0) {
+        document.getElementById('fp-flags-list').textContent = uniqueFlags.join(' ');
+        document.getElementById('fp-regions-count').textContent = uniqueFlags.length + ' Regions';
+        document.getElementById('fp-flag-pill').style.display = 'inline-flex';
+    }
+
+    // Initialize Leaflet map with smooth fractional zoom and polar bounds protection
+    var map = L.map('travel-map', {
+        minZoom: 1.5,
+        maxZoom: 17,
+        zoomSnap: 0.25,
+        zoomDelta: 0.75,
+        worldCopyJump: true,
+        maxBounds: [[-82, -230], [84, 240]],
+        maxBoundsViscosity: 0.9,
+        zoomControl: false
+    });
+
+    L.control.zoom({ position: 'topright' }).addTo(map);
+
+    // Custom Reset View control under zoom buttons
+    var ResetControl = L.Control.extend({
+        options: { position: 'topright' },
+        onAdd: function () {
+            var container = L.DomUtil.create('div', 'leaflet-bar leaflet-control');
+            var btn = L.DomUtil.create('a', '', container);
+            btn.href = '#';
+            btn.title = 'Reset world view';
+            btn.setAttribute('aria-label', 'Reset world view');
+            btn.innerHTML = '<i class="fas fa-expand" style="font-size:12px;"></i>';
+            L.DomEvent.on(btn, 'click', function (e) {
+                L.DomEvent.stop(e);
+                selectRegion('all', true);
+            });
+            return container;
+        }
+    });
+    map.addControl(new ResetControl());
+
+    // Basemap Themes (Esri ArcGIS Online — fast global CDN, no API key required)
+    var ESRI_ATTR = 'Tiles &copy; Esri';
+    var themes = {
+        atlas: L.layerGroup([
+            L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+                attribution: ESRI_ATTR,
+                maxNativeZoom: 17,
+                maxZoom: 18
+            })
+        ]),
+        minimal: L.layerGroup([
+            L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+                attribution: ESRI_ATTR,
+                maxNativeZoom: 16,
+                maxZoom: 18,
+                zIndex: 1
+            }),
+            L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
+                maxNativeZoom: 16,
+                maxZoom: 18,
+                zIndex: 2
+            })
+        ]),
+        night: L.layerGroup([
+            L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+                attribution: ESRI_ATTR,
+                maxNativeZoom: 16,
+                maxZoom: 18,
+                zIndex: 1
+            }),
+            L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
+                maxNativeZoom: 16,
+                maxZoom: 18,
+                zIndex: 2
+            })
+        ])
+    };
+
+    var currentTheme = 'atlas';
+    themes.atlas.addTo(map);
+
+    // Optional subtle city boundary highlight layer when zoomed in (zoom >= 5)
+    var polygonLayer = null;
+    function getPolygonStyle() {
+        var isNight = currentTheme === 'night';
+        return {
+            color: isNight ? '#38bdf8' : '#2563eb',
+            weight: 1.4,
+            opacity: isNight ? 0.65 : 0.55,
+            fillColor: isNight ? '#38bdf8' : '#3b82f6',
+            fillOpacity: isNight ? 0.16 : 0.11,
+            interactive: false
+        };
+    }
+
+    fetch('{{ "/assets/data/city_polygons.json" | relative_url }}')
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (geojson) {
+            if (!geojson) return;
+            var visitedNames = {};
+            places.forEach(function (p) { visitedNames[p.name] = true; });
+            polygonLayer = L.geoJSON(geojson, {
+                filter: function (feat) {
+                    return feat.properties && visitedNames[feat.properties.name];
+                },
+                style: getPolygonStyle
+            });
+            syncZoomClasses();
+        })
+        .catch(function () { /* Graceful fallback if unavailable */ });
+
+    function escapeHtml(str) {
+        var div = document.createElement('div');
+        div.textContent = str || '';
+        return div.innerHTML;
+    }
+
+    // Create custom markers & popups
     var markers = [];
+    var cardElements = [];
+
+    function setActivePlace(activeIdx) {
+        cardElements.forEach(function (card, i) {
+            card.classList.toggle('active', i === activeIdx);
+        });
+        markers.forEach(function (m, i) {
+            var el = m.getElement();
+            if (!el) return;
+            var pin = el.querySelector('.fp-pin');
+            if (pin) pin.classList.toggle('is-active', i === activeIdx);
+        });
+    }
+
     places.forEach(function (place, i) {
-        // Earlier in YAML = higher z-index priority
-        var zOffset = (places.length - i) * 100;
+        var zOffset = (place._isCurrent ? 10000 : 0) + (places.length - i) * 100;
+        var pinClasses = 'fp-pin' + (place._isCurrent ? ' is-current' : '');
 
         var icon = L.divIcon({
-            className: 'city-label',
-            html: '<div class="city-label-inner"><span class="pin-emoji">📍</span></div>',
-            iconAnchor: [10, 24],
-            popupAnchor: [0, -26],
-            iconSize: [20, 24]
+            className: 'fp-pin-wrapper',
+            html: '<div class="' + pinClasses + '">' +
+                  '<span class="fp-pin-label">' + escapeHtml(place.emoji) + ' ' + escapeHtml(place.name) + '</span>' +
+                  '</div>',
+            iconSize: [16, 16],
+            iconAnchor: [8, 8],
+            popupAnchor: [0, -10]
         });
 
-        var marker = L.marker([place.lat, place.lng], { icon: icon, zIndexOffset: zOffset })
-            .addTo(map)
-            .bindPopup(
-                '<div class="popup-name">' + place.emoji + ' ' + place.name + '</div>' +
-                '<div class="popup-date">' + place.date + '</div>' +
-                '<div class="popup-comment">' + place.comment + '</div>',
-                { maxWidth: 260 }
-            );
+        var popupHtml =
+            '<div class="fp-popup-header">' +
+                '<span class="fp-popup-flag">' + escapeHtml(place.emoji) + '</span>' +
+                '<span class="fp-popup-name">' + escapeHtml(place.name) + '</span>' +
+            '</div>' +
+            (place.date ? '<div class="fp-popup-date"><i class="far fa-calendar-alt"></i> ' + escapeHtml(place.date) + '</div>' : '') +
+            (place.comment ? '<div class="fp-popup-comment">' + escapeHtml(place.comment) + '</div>' : '');
+
+        var marker = L.marker([place.lat, place.lng], {
+            icon: icon,
+            zIndexOffset: zOffset
+        })
+        .addTo(map)
+        .bindTooltip(escapeHtml(place.emoji) + ' ' + escapeHtml(place.name), {
+            direction: 'top',
+            offset: [0, -10],
+            className: 'fp-tooltip'
+        })
+        .bindPopup(popupHtml, { maxWidth: 270, closeButton: true });
+
+        marker.on('click', function () {
+            setActivePlace(i);
+        });
+
         markers.push(marker);
     });
 
-    // Auto-fit view to include all markers with padding
-    if (markers.length > 0) {
-        var group = L.featureGroup(markers);
-        map.fitBounds(group.getBounds(), { padding: [5, 5] });
-    }
+    map.on('popupclose', function () {
+        setActivePlace(-1);
+    });
 
-    // Grow pin size when zoomed in (zoom >= 5)
-    var PIN_ZOOM = 5;
-    function updatePinSize() {
-        var container = document.getElementById('travel-map');
-        if (map.getZoom() >= PIN_ZOOM) {
-            container.classList.add('zoom-in');
+    // Build Interactive Directory Grid
+    var gridEl = document.getElementById('fp-places-grid');
+    places.forEach(function (place, i) {
+        var card = document.createElement('div');
+        card.className = 'fp-place-card';
+        card.setAttribute('data-region', place._region);
+        card.innerHTML =
+            '<div class="fp-place-emoji">' + escapeHtml(place.emoji) + '</div>' +
+            '<div class="fp-place-body">' +
+                '<div class="fp-place-top">' +
+                    '<span class="fp-place-name">' + escapeHtml(place.name) + '</span>' +
+                    '<span class="fp-place-date">' + escapeHtml(place.date) + '</span>' +
+                '</div>' +
+                '<div class="fp-place-comment">' + escapeHtml(place.comment) + '</div>' +
+            '</div>';
+
+        card.addEventListener('click', function () {
+            setActivePlace(i);
+            var targetZoom = Math.max(map.getZoom(), 9);
+            if (window.innerWidth < 768) {
+                mapEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            map.flyTo([place.lat, place.lng], targetZoom, { duration: 0.75 });
+            markers[i].openPopup();
+        });
+
+        gridEl.appendChild(card);
+        cardElements.push(card);
+    });
+
+    // Fit bounds helper for any subset of places
+    function fitRegionBounds(regionKey, animate) {
+        var list = regionBuckets[regionKey] || places;
+        if (!list.length) return;
+        var latLngs = list.map(function (p) { return [p.lat, p.lng]; });
+        var bounds = L.latLngBounds(latLngs);
+        var pad = window.innerWidth < 768 ? [28, 28] : [46, 52];
+        var opts = { padding: pad, maxZoom: regionKey === 'all' ? 5 : 7 };
+        if (animate) {
+            map.flyToBounds(bounds, { padding: pad, maxZoom: opts.maxZoom, duration: 0.8 });
         } else {
-            container.classList.remove('zoom-in');
+            map.fitBounds(bounds, opts);
         }
     }
-    map.on('zoomend', updatePinSize);
-    updatePinSize();
+
+    // Build Region Filter Buttons
+    var tabsEl = document.getElementById('fp-region-tabs');
+    var activeRegion = 'all';
+    var regionKeys = Object.keys(REGION_META).filter(function (k) {
+        return regionBuckets[k] && regionBuckets[k].length > 0;
+    });
+
+    function selectRegion(regionKey, animate) {
+        activeRegion = regionKey;
+        map.closePopup();
+        setActivePlace(-1);
+
+        var btns = tabsEl.querySelectorAll('.fp-region-btn');
+        btns.forEach(function (b) {
+            b.classList.toggle('active', b.getAttribute('data-region') === regionKey);
+        });
+
+        cardElements.forEach(function (card) {
+            var match = regionKey === 'all' || card.getAttribute('data-region') === regionKey;
+            card.style.display = match ? 'flex' : 'none';
+        });
+
+        fitRegionBounds(regionKey, animate);
+    }
+
+    regionKeys.forEach(function (key) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'fp-region-btn' + (key === 'all' ? ' active' : '');
+        btn.setAttribute('data-region', key);
+        btn.innerHTML = REGION_META[key].label +
+            ' <span class="fp-region-count">' + regionBuckets[key].length + '</span>';
+        btn.addEventListener('click', function () {
+            selectRegion(key, true);
+        });
+        tabsEl.appendChild(btn);
+    });
+
+    // Basemap Theme Switcher
+    var styleBtns = document.querySelectorAll('.fp-style-btn');
+    styleBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var nextTheme = btn.getAttribute('data-theme');
+            if (!themes[nextTheme] || nextTheme === currentTheme) return;
+
+            map.removeLayer(themes[currentTheme]);
+            themes[nextTheme].addTo(map);
+            currentTheme = nextTheme;
+
+            mapEl.classList.remove('theme-atlas', 'theme-minimal', 'theme-night');
+            mapEl.classList.add('theme-' + nextTheme);
+
+            if (polygonLayer) {
+                polygonLayer.setStyle(getPolygonStyle());
+            }
+
+            styleBtns.forEach(function (b) {
+                b.classList.toggle('active', b === btn);
+            });
+        });
+    });
+
+    // Initial fit
+    fitRegionBounds('all', false);
+
+    // Zoom-responsive pin sizing, floating labels & polygon layer visibility
+    function syncZoomClasses() {
+        var z = map.getZoom();
+        mapEl.classList.toggle('zoom-mid', z >= 4.5 && z < 7.5);
+        mapEl.classList.toggle('zoom-close', z >= 7.5);
+
+        if (polygonLayer) {
+            if (z >= 4.8 && !map.hasLayer(polygonLayer)) {
+                polygonLayer.addTo(map);
+            } else if (z < 4.8 && map.hasLayer(polygonLayer)) {
+                map.removeLayer(polygonLayer);
+            }
+        }
+    }
+
+    map.on('zoomend', syncZoomClasses);
+    syncZoomClasses();
+})();
 </script>
