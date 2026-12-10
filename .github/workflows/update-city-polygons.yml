@@ -1,0 +1,40 @@
+name: Update City Polygons
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "_data/travels.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-polygons:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install geometry dependencies
+        run: pip install --quiet numpy matplotlib contourpy
+
+      - name: Incrementally fetch any new city boundaries
+        run: python scripts/update_city_polygons.py --prune
+
+      - name: Commit updated city_polygons.json if changed
+        run: |
+          if ! git diff --quiet assets/data/city_polygons.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add assets/data/city_polygons.json
+            git commit -m "chore: auto-update city polygons from _data/travels.yml"
+            git push
+          fi

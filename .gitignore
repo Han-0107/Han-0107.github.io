@@ -8,3 +8,5 @@ vendor/
 Gemfile.lock
 
 .DS_Store
+.venv/
+scripts/.cache/
