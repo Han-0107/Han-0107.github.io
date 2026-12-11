@@ -53,11 +53,10 @@ experience:
   position: >- 
     Research Intern</br>
   date: Aug. 2025 - Nov. 2026
-- name: The Chinese University of Hong Kong, Shenzhen
+- name: The Chinese University of Hong Kong
   logo: /assets/images/badges/CUHK.svg
   position: >- 
-    Research Assistant</br>
-    <b>Supervisor</b>: <a href="https://mypage.cuhk.edu.cn/academics/chentinghuan/">Prof. Tinghuan Chen</a>
+    Research Assistant, <a href="https://mypage.cuhk.edu.cn/academics/chentinghuan/">Prof. Tinghuan Chen</a>
   date: Feb. 2024 - Dec. 2025
 
 - name: Huawei HiSilicon
@@ -66,11 +65,10 @@ experience:
     Research Intern</br>
   date: Apr. 2025 - Sep. 2025
 
-- name: The Hong Kong University of Science and Technology, Guangzhou
+- name: Hong Kong University of Science and Technology
   logo: /assets/images/badges/HKUST.svg
   position: >- 
-    Research Assistant</br>
-    <b>Supervisor</b>: <a href="https://www.yuzhe-ma.com/">Prof. Yuzhe Ma</a>
+    Research Assistant, <a href="https://www.yuzhe-ma.com/">Prof. Yuzhe Ma</a>
   date: Jun. 2024 - Dec. 2024
 
 talks:
