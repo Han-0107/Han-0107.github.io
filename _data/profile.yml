@@ -43,6 +43,11 @@ education:
   date: Sep. 2021 - Jun. 2025
 
 experience:
+- name: Qwen
+  logo: /assets/images/badges/qwen.png
+  position: >- 
+    Research Intern</br>
+  date: Dec. 2026 - Present
 - name: Huawei Hong Kong Research Center
   logo: /assets/images/badges/Huawei.png
   position: >- 

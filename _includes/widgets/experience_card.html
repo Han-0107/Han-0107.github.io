@@ -9,8 +9,10 @@
                             <h6 class="exp-heading">Education</h6>
                             <ul class="list-unstyled mb-1 exp-media-list">
                                 {% for item in site.data.profile.education %}
-                                <li class="media mb-1 exp-media-item">
-                                    <img src="{{ item.logo | relative_url }}" alt="{{ item.name }}" style="width: 24px;" class="mr-1 mt-1 exp-logo">
+                                <li class="media exp-media-item">
+                                    <div class="exp-logo-box">
+                                        <img src="{{ item.logo | relative_url }}" alt="{{ item.name }}" class="exp-logo">
+                                    </div>
                                     <div class="media-body">
                                         <div class="d-flex align-items-center">
                                             <div class="exp-org-name">{{ item.name }}</div>
@@ -35,8 +37,10 @@
                             <h6 class="exp-heading">Experience</h6>
                             <ul class="list-unstyled mb-1 exp-media-list">
                                 {% for item in site.data.profile.experience %}
-                                <li class="media mb-1 exp-media-item">
-                                    <img src="{{ item.logo | relative_url }}" alt="{{ item.name }}" style="width: 24px;" class="mr-1 mt-1 exp-logo">
+                                <li class="media exp-media-item">
+                                    <div class="exp-logo-box">
+                                        <img src="{{ item.logo | relative_url }}" alt="{{ item.name }}" class="exp-logo">
+                                    </div>
                                     <div class="media-body">
                                         <div class="exp-org-name">{{ item.name }}</div>
                                         <div class="small">{{ item.dept }}</div>
