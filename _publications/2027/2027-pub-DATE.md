@@ -5,7 +5,7 @@ selected:       false
 pub:            "Design, Automation and Test in Europe Conference (<strong>DATE</strong>)"
 # pub_pre:        "Submitted to "
 # pub_post:       'Under review.'
-pub_date:       "2026"
+pub_date:       "2027"
 pub_last:       '<span class="badge badge-pill badge-publication badge-success">CCF-B Conference</span>'
 
 # abstract: >-

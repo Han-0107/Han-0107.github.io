@@ -5,7 +5,7 @@ selected:       false
 pub:            "Asia and South Pacific Design Automation Conference (<strong>ASP-DAC</strong>)"
 # pub_pre:        "Submitted to "
 # pub_post:       'Under review.'
-pub_date:       "2026"
+pub_date:       "2027"
 pub_last:       '<span class="badge badge-pill badge-publication badge-success">CCF-C Conference</span>'
 
 # abstract: >-
