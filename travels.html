@@ -297,7 +297,6 @@ navbar_title: Footprints
         display: flex;
         align-items: center;
         gap: 0.45rem;
-        margin-bottom: 0.35rem;
         padding-right: 16px;
     }
 
@@ -311,138 +310,6 @@ navbar_title: Footprints
         font-size: 1.02rem;
         color: #1e293b;
         line-height: 1.25;
-    }
-
-    .fp-popup-date {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.32rem;
-        font-size: 0.75rem;
-        font-weight: 600;
-        color: #2563eb;
-        background: #eff6ff;
-        padding: 0.15rem 0.55rem;
-        border-radius: 999px;
-        margin-bottom: 0.5rem;
-    }
-
-    .fp-popup-comment {
-        font-size: 0.86rem;
-        line-height: 1.48;
-        color: #475569;
-    }
-
-    /* Interactive Footprints Directory Below Map */
-    .fp-directory-header {
-        padding: 1rem 1.5rem 0.85rem;
-        border-bottom: 1px solid #eef2f6;
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.5rem;
-    }
-
-    .fp-directory-header h6 {
-        margin: 0;
-        font-size: 0.98rem;
-        font-weight: 700;
-        color: #1e293b;
-        display: flex;
-        align-items: center;
-        gap: 0.45rem;
-    }
-
-    .fp-directory-hint {
-        font-size: 0.8rem;
-        color: #64748b;
-    }
-
-    .fp-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 0.75rem;
-        padding: 1.15rem 1.5rem 1.35rem;
-    }
-
-    .fp-place-card {
-        display: flex;
-        align-items: flex-start;
-        gap: 0.68rem;
-        padding: 0.72rem 0.85rem;
-        border-radius: 11px;
-        border: 1px solid #edf1f6;
-        background: #fafbfd;
-        cursor: pointer;
-        transition: all 0.16s ease;
-        text-align: left;
-    }
-
-    .fp-place-card:hover {
-        background: #f0f6ff;
-        border-color: #bfdbfe;
-        transform: translateY(-1px);
-        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
-    }
-
-    .fp-place-card.active {
-        background: #eff6ff;
-        border-color: #3b82f6;
-        box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.16);
-    }
-
-    .fp-place-emoji {
-        font-size: 1.35rem;
-        line-height: 1.15;
-        flex-shrink: 0;
-        margin-top: 1px;
-    }
-
-    .fp-place-body {
-        min-width: 0;
-        flex: 1;
-    }
-
-    .fp-place-top {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 0.4rem;
-        margin-bottom: 0.18rem;
-    }
-
-    .fp-place-name {
-        font-weight: 700;
-        font-size: 0.9rem;
-        color: #1e293b;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
-
-    .fp-place-date {
-        font-size: 0.72rem;
-        font-weight: 600;
-        color: #64748b;
-        white-space: nowrap;
-        flex-shrink: 0;
-    }
-
-    .fp-place-comment {
-        font-size: 0.8rem;
-        color: #475569;
-        line-height: 1.42;
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-    }
-
-    /* Tablet & Mobile Responsiveness */
-    @media (max-width: 991.98px) {
-        .fp-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
     }
 
     @media (max-width: 767.98px) {
@@ -475,20 +342,6 @@ navbar_title: Footprints
         #travel-map {
             height: 400px;
         }
-
-        .fp-directory-header {
-            padding: 0.85rem 1.1rem 0.75rem;
-        }
-
-        .fp-grid {
-            grid-template-columns: 1fr;
-            gap: 0.55rem;
-            padding: 0.9rem 1.1rem 1.1rem;
-        }
-
-        .fp-place-card {
-            padding: 0.65rem 0.78rem;
-        }
     }
 </style>
 
@@ -500,8 +353,6 @@ navbar_title: Footprints
     "name": {{ place.name | jsonify }},
     "lat": {{ place.lat }},
     "lng": {{ place.lng }},
-    "date": {{ place.date | jsonify }},
-    "comment": {{ place.comment | jsonify }},
     "emoji": {{ place.emoji | default: "📍" | jsonify }}
   }{% unless forloop.last %},{% endunless %}
   {% endfor %}
@@ -509,7 +360,7 @@ navbar_title: Footprints
 </script>
 
 <!-- Main Map Card -->
-<div class="fp-card mt-3 mb-3">
+<div class="fp-card mt-3 mb-4">
     <div class="fp-header">
         <div class="fp-title-group">
             <h2>🌍 Footprints</h2>
@@ -535,17 +386,6 @@ navbar_title: Footprints
 
     <div class="fp-map-wrap">
         <div id="travel-map"></div>
-    </div>
-</div>
-
-<!-- Interactive Visited Cities Directory -->
-<div class="fp-card mb-4">
-    <div class="fp-directory-header">
-        <h6><i class="fas fa-compass text-primary"></i> Visited Places</h6>
-        <span class="fp-directory-hint">Click any city to fly there on the map</span>
-    </div>
-    <div class="fp-grid" id="fp-places-grid">
-        <!-- Populated from #travel-data -->
     </div>
 </div>
 
@@ -729,12 +569,8 @@ navbar_title: Footprints
 
     // Create custom markers & popups
     var markers = [];
-    var cardElements = [];
 
     function setActivePlace(activeIdx) {
-        cardElements.forEach(function (card, i) {
-            card.classList.toggle('active', i === activeIdx);
-        });
         markers.forEach(function (m, i) {
             var el = m.getElement();
             if (!el) return;
@@ -760,9 +596,7 @@ navbar_title: Footprints
             '<div class="fp-popup-header">' +
                 '<span class="fp-popup-flag">' + escapeHtml(place.emoji) + '</span>' +
                 '<span class="fp-popup-name">' + escapeHtml(place.name) + '</span>' +
-            '</div>' +
-            (place.date ? '<div class="fp-popup-date"><i class="far fa-calendar-alt"></i> ' + escapeHtml(place.date) + '</div>' : '') +
-            (place.comment ? '<div class="fp-popup-comment">' + escapeHtml(place.comment) + '</div>' : '');
+            '</div>';
 
         var marker = L.marker([place.lat, place.lng], {
             icon: icon,
@@ -785,36 +619,6 @@ navbar_title: Footprints
 
     map.on('popupclose', function () {
         setActivePlace(-1);
-    });
-
-    // Build Interactive Directory Grid
-    var gridEl = document.getElementById('fp-places-grid');
-    places.forEach(function (place, i) {
-        var card = document.createElement('div');
-        card.className = 'fp-place-card';
-        card.setAttribute('data-region', place._region);
-        card.innerHTML =
-            '<div class="fp-place-emoji">' + escapeHtml(place.emoji) + '</div>' +
-            '<div class="fp-place-body">' +
-                '<div class="fp-place-top">' +
-                    '<span class="fp-place-name">' + escapeHtml(place.name) + '</span>' +
-                    '<span class="fp-place-date">' + escapeHtml(place.date) + '</span>' +
-                '</div>' +
-                '<div class="fp-place-comment">' + escapeHtml(place.comment) + '</div>' +
-            '</div>';
-
-        card.addEventListener('click', function () {
-            setActivePlace(i);
-            var targetZoom = Math.max(map.getZoom(), 9);
-            if (window.innerWidth < 768) {
-                mapEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }
-            map.flyTo([place.lat, place.lng], targetZoom, { duration: 0.75 });
-            markers[i].openPopup();
-        });
-
-        gridEl.appendChild(card);
-        cardElements.push(card);
     });
 
     // Fit bounds helper for any subset of places
@@ -847,11 +651,6 @@ navbar_title: Footprints
         var btns = tabsEl.querySelectorAll('.fp-region-btn');
         btns.forEach(function (b) {
             b.classList.toggle('active', b.getAttribute('data-region') === regionKey);
-        });
-
-        cardElements.forEach(function (card) {
-            var match = regionKey === 'all' || card.getAttribute('data-region') === regionKey;
-            card.style.display = match ? 'flex' : 'none';
         });
 
         fitRegionBounds(regionKey, animate);
