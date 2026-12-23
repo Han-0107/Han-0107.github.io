@@ -185,3 +185,8 @@ places:
     comment: "Attending ICML-26, and sightseeing."
     photo: "/assets/images/cert/FELLOW.jpg"
     emoji: "🇰🇷"
+
+  - name: "Beijing"
+    lat: 39.9042
+    lng: 116.4074
+    emoji: "🇨🇳"
