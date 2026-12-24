@@ -482,85 +482,6 @@ navbar_title: Footprints
         maxZoom: 18
     }).addTo(map);
 
-    // Subtle city boundary highlight layer when zoomed in
-    var polygonLayer = L.geoJSON(null, {
-        style: {
-            color: '#2563eb',
-            weight: 1.4,
-            opacity: 0.55,
-            fillColor: '#3b82f6',
-            fillOpacity: 0.12,
-            interactive: false
-        }
-    });
-
-    // Live browser fallback for any newly added city not yet in city_polygons.json
-    function fetchMissingCityPolygons(missingPlaces) {
-        var cacheKeyPrefix = 'fp_poly_v1_';
-        var queue = missingPlaces.slice();
-
-        function next() {
-            if (!queue.length) return;
-            var p = queue.shift();
-            try {
-                var cached = localStorage.getItem(cacheKeyPrefix + p.name);
-                if (cached) {
-                    polygonLayer.addData(JSON.parse(cached));
-                    next();
-                    return;
-                }
-            } catch (e) {}
-
-            var vb = (p.lng - 0.5) + ',' + (p.lat + 0.5) + ',' + (p.lng + 0.5) + ',' + (p.lat - 0.5);
-            var url = 'https://nominatim.openstreetmap.org/search?format=json&polygon_geojson=1&limit=5' +
-                '&q=' + encodeURIComponent(p.name) + '&viewbox=' + encodeURIComponent(vb);
-
-            fetch(url)
-                .then(function (r) { return r.ok ? r.json() : []; })
-                .then(function (items) {
-                    for (var k = 0; k < items.length; k++) {
-                        var g = items[k] && items[k].geojson;
-                        if (g && (g.type === 'Polygon' || g.type === 'MultiPolygon')) {
-                            var feat = { type: 'Feature', properties: { name: p.name }, geometry: g };
-                            polygonLayer.addData(feat);
-                            try { localStorage.setItem(cacheKeyPrefix + p.name, JSON.stringify(feat)); } catch (e) {}
-                            break;
-                        }
-                    }
-                })
-                .catch(function () {})
-                .finally(function () {
-                    setTimeout(next, 1100);
-                });
-        }
-        next();
-    }
-
-    fetch('{{ "/assets/data/city_polygons.json" | relative_url }}')
-        .then(function (res) { return res.ok ? res.json() : null; })
-        .then(function (geojson) {
-            var loadedNames = {};
-            if (geojson && geojson.features) {
-                var visitedNames = {};
-                places.forEach(function (p) { visitedNames[p.name] = true; });
-                geojson.features.forEach(function (feat) {
-                    var fname = feat.properties && feat.properties.name;
-                    if (fname && visitedNames[fname]) {
-                        polygonLayer.addData(feat);
-                        loadedNames[fname] = true;
-                    }
-                });
-            }
-            syncZoomClasses();
-            var missing = places.filter(function (p) { return !loadedNames[p.name]; });
-            if (missing.length > 0) {
-                fetchMissingCityPolygons(missing);
-            }
-        })
-        .catch(function () {
-            fetchMissingCityPolygons(places);
-        });
-
     function escapeHtml(str) {
         var div = document.createElement('div');
         div.textContent = str || '';
@@ -672,19 +593,11 @@ navbar_title: Footprints
     // Initial fit
     fitRegionBounds('all', false);
 
-    // Zoom-responsive pin sizing, floating labels & polygon layer visibility
+    // Zoom-responsive pin sizing and floating labels
     function syncZoomClasses() {
         var z = map.getZoom();
         mapEl.classList.toggle('zoom-mid', z >= 4.5 && z < 7.5);
         mapEl.classList.toggle('zoom-close', z >= 7.5);
-
-        if (polygonLayer) {
-            if (z >= 4.8 && !map.hasLayer(polygonLayer)) {
-                polygonLayer.addTo(map);
-            } else if (z < 4.8 && map.hasLayer(polygonLayer)) {
-                map.removeLayer(polygonLayer);
-            }
-        }
     }
 
     map.on('zoomend', syncZoomClasses);
